@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+runs/
+datasets/
+*.pt
+.ipynb_checkpoints/
