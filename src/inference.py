@@ -20,13 +20,17 @@ def predict_image_array(image_array, weights_path: str = 'yolov8n.pt'):
     Utile per simulazioni e UI interattive (es. Gradio).
     """
     model = YOLO(weights_path)
+    
+    # Gradio passa le immagini in formato RGB, ma YOLO usa BGR (OpenCV)
+    bgr_image = cv2.cvtColor(image_array, cv2.COLOR_RGB2BGR)
+    
     # L'inferenza restituisce una lista di oggetti Results
-    results = model.predict(source=image_array, conf=0.25)
+    results = model.predict(source=bgr_image, conf=0.25)
     
-    # Prende il primo risultato e ottiene l'immagine annotata in formato BGR (default ultralytics)
-    annotated_frame = results[0].plot()
+    # Prende il primo risultato e ottiene l'immagine annotata in formato BGR
+    annotated_frame_bgr = results[0].plot()
     
-    # Gradio e Matplotlib lavorano meglio con RGB
-    annotated_frame_rgb = cv2.cvtColor(annotated_frame, cv2.COLOR_BGR2RGB)
+    # Riconvertiamo da BGR a RGB per restituirla a Gradio senza colori sballati
+    annotated_frame_rgb = cv2.cvtColor(annotated_frame_bgr, cv2.COLOR_BGR2RGB)
     
     return annotated_frame_rgb
