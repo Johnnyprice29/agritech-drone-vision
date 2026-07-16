@@ -2,3 +2,6 @@ ultralytics
 roboflow
 opencv-python
 ipython
+gradio
+matplotlib
+Pillow
