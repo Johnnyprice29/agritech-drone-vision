@@ -21,8 +21,7 @@ def launch_simulation_demo(share=False):
         inputs=gr.Image(type="numpy", label="Carica Immagine (Drone/Campo)"),
         outputs=gr.Image(type="numpy", label="Risultato Simulazione (YOLOv8 Base)"),
         title="Simulazione Agritech Drone Vision",
-        description="Carica un'immagine aerea per testare le capacita di rilevamento del modello YOLOv8 di base, prima del fine-tuning sul tuo dataset.",
-        allow_flagging="never"
+        description="Carica un'immagine aerea per testare le capacita di rilevamento del modello YOLOv8 di base, prima del fine-tuning sul tuo dataset."
     )
     
     # launch inline nel notebook
