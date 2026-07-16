@@ -7,8 +7,8 @@ def process_image(image):
     """
     if image is None:
         return None
-    # Usa il modello nano di base (yolov8n.pt) che verra scaricato automaticamente se non presente
-    annotated_image = predict_image_array(image, weights_path='yolov8n.pt')
+    # Usa il modello medium di base (yolov8m.pt) che verra scaricato automaticamente se non presente
+    annotated_image = predict_image_array(image, weights_path='yolov8m.pt')
     return annotated_image
 
 def launch_simulation_demo(share=False):
@@ -19,9 +19,9 @@ def launch_simulation_demo(share=False):
     interface = gr.Interface(
         fn=process_image,
         inputs=gr.Image(type="numpy", label="Carica Immagine (Drone/Campo)"),
-        outputs=gr.Image(type="numpy", label="Risultato Simulazione (YOLOv8 Base)"),
+        outputs=gr.Image(type="numpy", label="Risultato Simulazione (YOLOv8 Medium)"),
         title="Simulazione Agritech Drone Vision",
-        description="Carica un'immagine aerea per testare le capacita di rilevamento del modello YOLOv8 di base, prima del fine-tuning sul tuo dataset."
+        description="Carica un'immagine aerea per testare le capacita di rilevamento del modello YOLOv8 Medium di base, prima del fine-tuning sul tuo dataset."
     )
     
     # launch inline nel notebook

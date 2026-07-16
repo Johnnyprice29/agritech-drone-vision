@@ -2,7 +2,7 @@ from ultralytics import YOLO
 import cv2
 import glob
 
-def run_prediction(image_path: str, weights_path: str = 'yolov8n.pt'):
+def run_prediction(image_path: str, weights_path: str = 'yolov8m.pt'):
     """
     Esegue l'inferenza su un'immagine e mostra i risultati.
     """
@@ -14,7 +14,7 @@ def run_prediction(image_path: str, weights_path: str = 'yolov8n.pt'):
     saved_img_path = glob.glob(f"{latest_run}/*.jpg")[0]
     return saved_img_path
 
-def predict_image_array(image_array, weights_path: str = 'yolov8n.pt'):
+def predict_image_array(image_array, weights_path: str = 'yolov8m.pt'):
     """
     Esegue l'inferenza su un'immagine in formato array (numpy) e restituisce l'immagine annotata.
     Utile per simulazioni e UI interattive (es. Gradio).

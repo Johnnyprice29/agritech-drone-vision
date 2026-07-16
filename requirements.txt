@@ -5,3 +5,6 @@ ipython
 gradio
 matplotlib
 Pillow
+gymnasium
+pybullet
+numpy
